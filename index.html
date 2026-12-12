@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE Brown — Coffee &amp; Eatery, Sector 17 Dwarka</title>
+<meta name="description" content="THE Brown is a cafe in Sector 17, Dwarka, New Delhi. Good coffee, good food, and a space that makes you want to stay a little longer.">
+<meta name="application-name" content="THE Brown">
+<meta name="author" content="THE Brown">
+<meta name="theme-color" content="#17100c">
+<meta name="color-scheme" content="dark">
+
+<!-- Browser tab icon. No SVG: the supplied logo is a JPEG, so there is no
+     genuine vector version to publish. -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Apple / iOS web app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="THE Brown">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-390x844.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-393x852.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-430x932.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-428x926.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-414x896.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-375x812.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-768x1024.jpg" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-820x1180.jpg" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-834x1194.jpg" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="assets/icons/splash-1024x1366.jpg" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+
+<!-- Social sharing. Replace the relative og:image path with the full address
+     of the site once the final domain is live, because most social platforms
+     need an absolute URL. -->
+<meta property="og:site_name" content="THE Brown">
+<meta property="og:title" content="THE Brown — Coffee &amp; Eatery">
+<meta property="og:description" content="Good coffee, good food, and a space that makes you want to stay a little longer. Sector 17, Dwarka.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="assets/icons/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="THE Brown logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE Brown — Coffee &amp; Eatery">
+<meta name="twitter:description" content="Good coffee, good food, and a space that makes you want to stay a little longer. Sector 17, Dwarka.">
+<meta name="twitter:image" content="assets/icons/og-image.jpg">
+<meta name="twitter:image:alt" content="THE Brown logo">
+
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<a class="sr-only" href="#home">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#home" aria-label="THE Brown — home">
+    <span class="brand-chip is-empty" id="brandChip">
+      <img src="assets/photo-02.jpg" alt="THE Brown logo" id="brandLogo">
+      <span class="brand-word">THE Brown</span>
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#experience" data-nav="experience">The Experience</a>
+    <a href="#story" data-nav="story">Our Story</a>
+    <a href="#menu" data-nav="menu">The Menu</a>
+    <a href="#space" data-nav="space">The Space</a>
+    <a href="#visit" data-nav="visit">Visit Us</a>
+  </nav>
+
+  <div class="top-cta">
+    <a class="btn dark" href="#book">Query Book <span class="arw" aria-hidden="true">↗</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+  </div>
+</header>
+
+<div class="nav-drawer" id="drawer" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">CLOSE</button>
+  <a class="drawer-brand" href="#home" aria-label="THE Brown — home">
+    <img src="assets/photo-02.jpg" alt="THE Brown logo" width="576" height="482">
+  </a>
+  <nav aria-label="Menu">
+    <a class="dlink" href="#home">Home</a>
+    <a class="dlink" href="#experience">The Experience</a>
+    <a class="dlink" href="#story">Our Story</a>
+    <a class="dlink" href="#menu">The Menu</a>
+    <a class="dlink" href="#space">The Space</a>
+    <a class="dlink" href="#book">Query Book</a>
+    <a class="dlink" href="#visit">Visit Us</a>
+  </nav>
+  <div class="drawer-foot">
+    <span>Plot No. 2, Pocket C8, Sector 17, Dwarka</span>
+    <a class="btn mini" href="https://www.instagram.com/the.brown.india" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ 01 HOME ============ -->
+  <section class="hero" id="home">
+    <div class="hero-media">
+      <figure class="ph" data-photo="01">
+        <img src="assets/photo-01.jpg" alt="The exterior of THE Brown cafe with cream walls and plants" fetchpriority="high">
+        <figcaption class="ph-fallback">
+          <span class="ph-no">PHOTO 01</span>
+          <span class="ph-name">Actual exterior — homepage hero</span>
+          <span class="ph-sub">assets/photo-01.jpg</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Sector 17 · Dwarka · New Delhi</p>
+      <h1 class="reveal">A little more than<br><em>your daily coffee.</em></h1>
+
+      <div class="hero-sub">
+        <p class="reveal" style="--d:120ms">Good coffee, good food, and a space that makes you want to stay a little longer.</p>
+        <p class="reveal" style="--d:200ms">Welcome to <strong>THE Brown</strong> — your neighbourhood spot for coffee, conversations, and everything in between.</p>
+      </div>
+
+      <div class="hero-cta reveal" style="--d:280ms">
+        <a class="btn" href="#experience">Explore THE Brown <span class="arw" aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#visit">Find Us</a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span>Open every day · 8:00 AM – 11:00 PM</span>
+      <span>Coffee &amp; Eatery</span>
+      <a class="scroll-cue" href="#experience"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- ============ 02 THE EXPERIENCE ============ -->
+  <section class="experience" id="experience" aria-label="The Experience">
+    <div class="xp-sticky">
+      <div class="xp-grain" aria-hidden="true"></div>
+
+      <div class="xp-stage xp-hero is-on" data-stage="0">
+        <p class="eyebrow">The Experience</p>
+        <h2>It starts<br>with a <em>bean.</em></h2>
+        <div class="xp-foot">
+          <p>Every coffee moment starts somewhere. At THE Brown, it’s about taking a little time for yourself, discovering something you enjoy, and making ordinary moments feel special.</p>
+        </div>
+      </div>
+
+      <div class="xp-stage xp-beat" data-stage="1">
+        <div class="xp-beat-inner">
+          <span class="xp-num">01 — The Beginning</span>
+          <h3>A little pause.</h3>
+          <p>A little pause. A little curiosity. A better coffee moment.</p>
+        </div>
+      </div>
+
+      <div class="xp-stage xp-beat" data-stage="2">
+        <div class="xp-beat-inner">
+          <span class="xp-num">02 — The Experience</span>
+          <h3>The conversation.</h3>
+          <p>From your first sip to the conversations that follow, there’s always a reason to stay.</p>
+        </div>
+      </div>
+
+      <div class="xp-stage xp-beat" data-stage="3">
+        <div class="xp-beat-inner">
+          <span class="xp-num">03 — The Feeling</span>
+          <h3>The feeling.</h3>
+          <p>Because sometimes, the best moments are the ones you didn’t plan.</p>
+        </div>
+      </div>
+
+      <div class="xp-rail" aria-hidden="true">
+        <div class="nums"><span class="on" data-num="0">01</span><span data-num="1">02</span><span data-num="2">03</span></div>
+        <div class="bar"><i id="xpBar"></i></div>
+      </div>
+      <p class="xp-hint">Scroll to follow the bean</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 OUR STORY ============ -->
+  <section class="story on-cream" id="story">
+    <div class="wrap">
+      <p class="eyebrow reveal">Our Story</p>
+      <div class="story-head">
+        <h2 class="display reveal" style="--d:60ms">Not just a place to grab coffee.</h2>
+        <p class="lede reveal" style="--d:140ms">A place to slow down, catch up, meet someone, get things done, or simply enjoy a moment to yourself. THE Brown brings coffee, food, and a welcoming café atmosphere together in one space.</p>
+      </div>
+
+      <div class="story-grid">
+        <figure class="story-photo reveal">
+          <div class="ph" data-photo="03">
+            <img src="assets/photo-03.jpg" alt="Wide interior view of THE Brown with the bar, stools and a red light" loading="lazy">
+            <figcaption class="ph-fallback">
+              <span class="ph-no">PHOTO 03</span>
+              <span class="ph-name">Wide interior — Our Story</span>
+              <span class="ph-sub">assets/photo-03.jpg</span>
+            </figcaption>
+          </div>
+          <figcaption><span>THE Brown</span><span>Sector 17, Dwarka</span></figcaption>
+        </figure>
+
+        <div class="story-copy">
+          <p class="body-copy reveal" style="color:rgba(42,28,18,.78)">There is no long founding story here — just a cafe in Dwarka made for the way people actually use one: a quick coffee, a long catch-up, a table to work at, a bite on the way home.</p>
+
+          <div class="story-items">
+            <article class="story-item reveal">
+              <span class="n">01</span>
+              <div>
+                <h3>The Coffee</h3>
+                <p>A coffee break can be more than a quick stop. Discover your next favourite sip, take your time, and make the moment yours.</p>
+              </div>
+            </article>
+            <article class="story-item reveal" style="--d:90ms">
+              <span class="n">02</span>
+              <div>
+                <h3>The Food</h3>
+                <p>Because good conversations deserve something good on the table. Explore food and treats alongside your favourite coffee.</p>
+              </div>
+            </article>
+            <article class="story-item reveal" style="--d:180ms">
+              <span class="n">03</span>
+              <div>
+                <h3>The Space</h3>
+                <p>Come by for a quick coffee or stay a little longer. Whether you’re meeting friends or taking a moment for yourself, there’s room for your kind of café experience.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-close">
+        <h3 class="reveal">Your kind of place.<br>Your kind of moment.</h3>
+        <a class="btn dark reveal" href="#menu" style="--d:100ms">Discover the Menu <span class="arw" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 THE MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="eyebrow reveal">The Menu</p>
+      <div class="menu-head">
+        <h2 class="display reveal" style="--d:60ms">Something good is brewing.</h2>
+        <p class="lede reveal" style="--d:140ms">From coffee classics to refreshing favourites, and from satisfying bites to something sweet — there’s always something worth exploring at THE Brown.</p>
+      </div>
+
+      <div class="menu-body">
+        <div class="menu-list">
+
+          <article class="menu-row is-active" data-slot="0" tabindex="0">
+            <span class="n">01</span>
+            <div>
+              <h3>Coffee</h3>
+              <div class="rbody">
+                <p>For the classic coffee moments and the ones worth discovering.</p>
+                <ul class="chips">
+                  <li>Black Coffee</li>
+                  <li>Cortado</li>
+                  <li>Brown Maple Latte</li>
+                </ul>
+                <p class="tip">Popular mentions online — confirm at the cafe</p>
+              </div>
+              <div class="menu-row-ph" aria-hidden="true">
+                <figure class="ph" data-photo="05">
+                  <img src="assets/photo-05.jpg" alt="" loading="lazy">
+                  <figcaption class="ph-fallback"><span class="ph-no">05</span><span class="ph-name">Signature coffee</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <span class="arw" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="menu-row" data-slot="1" tabindex="0">
+            <span class="n">02</span>
+            <div>
+              <h3>Beverages</h3>
+              <div class="rbody">
+                <p>Something refreshing, something different, something you’ll want again.</p>
+                <ul class="chips">
+                  <li>Coconut Matcha</li>
+                  <li>Seasonal specials</li>
+                </ul>
+                <p class="tip">Ask what is on today</p>
+              </div>
+              <div class="menu-row-ph" aria-hidden="true">
+                <figure class="ph" data-photo="06">
+                  <img src="assets/photo-06.jpg" alt="" loading="lazy">
+                  <figcaption class="ph-fallback"><span class="ph-no">06</span><span class="ph-name">Additional beverage</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <span class="arw" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="menu-row" data-slot="2" tabindex="0">
+            <span class="n">03</span>
+            <div>
+              <h3>Food</h3>
+              <div class="rbody">
+                <p>Good food makes a good visit even better.</p>
+                <ul class="chips">
+                  <li>Pizzas</li>
+                  <li>Meal bowls</li>
+                  <li>Fries</li>
+                  <li>Other bites</li>
+                </ul>
+                <p class="tip">Savoury choices vary by the day</p>
+              </div>
+              <div class="menu-row-ph" aria-hidden="true">
+                <figure class="ph" data-photo="07">
+                  <img src="assets/photo-07.jpg" alt="" loading="lazy">
+                  <figcaption class="ph-fallback"><span class="ph-no">07</span><span class="ph-name">Food</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <span class="arw" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="menu-row" data-slot="3" tabindex="0">
+            <span class="n">04</span>
+            <div>
+              <h3>Desserts &amp; Bakes</h3>
+              <div class="rbody">
+                <p>Save a little room for something sweet.</p>
+                <ul class="chips">
+                  <li>Tiramisu</li>
+                  <li>Almond Croissant</li>
+                  <li>Cheesecake</li>
+                  <li>Lemon Tart</li>
+                  <li>Carrot Cake</li>
+                  <li>Red Velvet Cookies</li>
+                </ul>
+                <p class="tip">Bakes change through the week</p>
+              </div>
+              <div class="menu-row-ph" aria-hidden="true">
+                <figure class="ph" data-photo="08">
+                  <img src="assets/photo-08.jpg" alt="" loading="lazy">
+                  <figcaption class="ph-fallback"><span class="ph-no">08</span><span class="ph-name">Dessert / pastry</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <span class="arw" aria-hidden="true">↗</span>
+          </article>
+
+        </div>
+
+        <aside class="menu-media" aria-label="Menu images">
+          <div class="menu-frame">
+            <figure class="ph on" data-photo="05">
+              <img src="assets/photo-05.jpg" alt="A latte with heart art on a THE Brown saucer" loading="lazy">
+              <figcaption class="ph-fallback">
+                <span class="ph-no">PHOTO 05</span>
+                <span class="ph-name">Signature coffee</span>
+                <span class="ph-sub">assets/photo-05.jpg</span>
+              </figcaption>
+            </figure>
+            <figure class="ph" data-photo="06">
+              <img src="assets/photo-06.jpg" alt="An iced coffee with an orange slice served beside a latte" loading="lazy">
+              <figcaption class="ph-fallback">
+                <span class="ph-no">PHOTO 06</span>
+                <span class="ph-name">Additional beverage</span>
+                <span class="ph-sub">assets/photo-06.jpg</span>
+              </figcaption>
+            </figure>
+            <figure class="ph" data-photo="07">
+              <img src="assets/photo-07.jpg" alt="A sandwich plate with fries and a dip beside an iced latte at THE Brown" loading="lazy">
+              <figcaption class="ph-fallback">
+                <span class="ph-no">PHOTO 07</span>
+                <span class="ph-name">Food</span>
+                <span class="ph-sub">assets/photo-07.jpg</span>
+              </figcaption>
+            </figure>
+            <figure class="ph" data-photo="08">
+              <img src="assets/photo-08.jpg" alt="A bowl of yoghurt with fruit, berries and granola" loading="lazy">
+              <figcaption class="ph-fallback">
+                <span class="ph-no">PHOTO 08</span>
+                <span class="ph-name">Dessert / pastry</span>
+                <span class="ph-sub">assets/photo-08.jpg</span>
+              </figcaption>
+            </figure>
+            <span class="tag" id="menuTag">Coffee</span>
+          </div>
+
+          <figure class="ph" data-photo="09" style="aspect-ratio:16/9;margin-top:14px">
+            <img src="assets/photo-09.jpg" alt="Pesto pasta, potato wedges and a sugar-dusted bake at THE Brown" loading="lazy">
+            <figcaption class="ph-fallback">
+              <span class="ph-no">PHOTO 09</span>
+              <span class="ph-name">Additional food — supporting visual</span>
+              <span class="ph-sub">assets/photo-09.jpg</span>
+            </figcaption>
+          </figure>
+
+          <p class="menu-note">Items above are collected from public mentions and may change. Please check the current menu at the cafe before you visit.</p>
+        </aside>
+      </div>
+
+      <div class="menu-close">
+        <h3 class="reveal">Your next favourite might be on this menu.</h3>
+        <a class="btn" href="#book" style="--d:100ms">Visit THE Brown <span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 THE SPACE ============ -->
+  <section class="space on-cream" id="space">
+    <div class="wrap">
+      <p class="eyebrow reveal">The Space</p>
+      <div class="space-head">
+        <h2 class="display reveal" style="--d:60ms">Good coffee. Good company. Good space.</h2>
+        <p class="lede reveal" style="--d:140ms">Some places are made for quick visits. Others make you want to stay.</p>
+      </div>
+
+      <div class="space-grid">
+        <figure class="space-photo reveal" data-parallax="0.08">
+          <div class="ph" data-photo="04">
+            <img src="assets/photo-04.jpg" alt="A lounge corner inside THE Brown with armchairs and a mural" loading="lazy">
+            <figcaption class="ph-fallback">
+              <span class="ph-no">PHOTO 04</span>
+              <span class="ph-name">Second interior angle — The Space</span>
+              <span class="ph-sub">assets/photo-04.jpg</span>
+            </figcaption>
+          </div>
+          <span class="qmark">Inside THE Brown</span>
+        </figure>
+
+        <div>
+          <p class="body-copy reveal" style="color:rgba(42,28,18,.78);margin-bottom:26px">Whether it’s a catch-up with friends, a little work between plans, or simply some time away from the everyday rush, make yourself comfortable at THE Brown.</p>
+          <ul class="space-cap">
+            <li class="reveal"><span class="n">01</span><p>A space for conversations.</p></li>
+            <li class="reveal" style="--d:70ms"><span class="n">02</span><p>A corner for your coffee break.</p></li>
+            <li class="reveal" style="--d:140ms"><span class="n">03</span><p>A table for good food.</p></li>
+            <li class="reveal" style="--d:210ms"><span class="n">04</span><p>A place to make the everyday feel a little better.</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="space-foot">
+        <p class="reveal">Come by for a quick coffee or stay a little longer. There’s room for your kind of café experience.</p>
+        <a class="btn dark reveal" href="#visit" style="--d:80ms">Plan Your Visit <span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 QUERY BOOK ============ -->
+  <section class="book on-cream" id="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-copy">
+          <p class="eyebrow reveal">Query Book</p>
+          <h2 class="display reveal" style="--d:60ms">Got something in mind?</h2>
+          <p class="reveal" style="--d:120ms">Planning a visit, bringing a group, celebrating something special, or just have a question?</p>
+          <p class="reveal" style="--d:160ms;margin-top:12px">Tell us what you’re thinking. We’ll take it from there.</p>
+
+          <ul class="book-list reveal" style="--d:200ms">
+            <li><span>Table reservations</span><b>Ask us</b></li>
+            <li><span>Group bookings</span><b>Ask us</b></li>
+            <li><span>Birthdays &amp; events</span><b>Ask us</b></li>
+            <li><span>Menu questions</span><b>Ask us</b></li>
+          </ul>
+        </div>
+
+        <div class="book-card">
+          <form id="enquiryForm" novalidate>
+            <div class="f-grid">
+              <div class="field">
+                <label for="fName">Full name <span class="req">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                <span class="err" data-err="name">Please add your name.</span>
+              </div>
+
+              <div class="field">
+                <label for="fPhone">Phone number <span class="req">*</span></label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required>
+                <span class="err" data-err="phone">Please add a phone number we can reach.</span>
+              </div>
+
+              <div class="field full">
+                <label for="fTopic">What is your enquiry about? <span class="req">*</span></label>
+                <select id="fTopic" name="topic" required>
+                  <option value="">Choose one</option>
+                  <option value="Table Reservation">Table Reservation</option>
+                  <option value="Group Booking">Group Booking</option>
+                  <option value="Birthday / Celebration">Birthday / Celebration</option>
+                  <option value="Private Event">Private Event</option>
+                  <option value="Menu Enquiry">Menu Enquiry</option>
+                  <option value="Collaboration">Collaboration</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Something Else">Something Else</option>
+                </select>
+                <span class="err" data-err="topic">Please choose a topic.</span>
+              </div>
+
+              <div class="conditional" id="conditional" hidden>
+                <div class="field">
+                  <label for="fDate">Preferred date</label>
+                  <input id="fDate" name="date" type="date">
+                  <span class="err" data-err="date">Please choose a date.</span>
+                </div>
+                <div class="field">
+                  <label for="fTime">Preferred time</label>
+                  <input id="fTime" name="time" type="time" min="08:00" max="23:00">
+                  <span class="err" data-err="time">Please choose a time.</span>
+                </div>
+                <div class="field">
+                  <label for="fGuests">Number of guests</label>
+                  <input id="fGuests" name="guests" type="number" min="1" max="200" inputmode="numeric" placeholder="e.g. 4">
+                  <span class="err" data-err="guests">Please add the number of guests.</span>
+                </div>
+              </div>
+
+              <div class="field full">
+                <label for="fMessage">Additional message</label>
+                <textarea id="fMessage" name="message" rows="3" placeholder="Anything we should know?"></textarea>
+              </div>
+
+              <div class="consent">
+                <input id="fConsent" name="consent" type="checkbox" required>
+                <label for="fConsent">I understand that this opens WhatsApp, and that my enquiry is only sent after I press Send there.</label>
+              </div>
+              <span class="err" data-err="consent" style="grid-column:1/-1">Please tick the box to continue.</span>
+
+              <div class="form-foot">
+                <p class="fine">Your request is not a confirmed reservation. THE Brown will respond to confirm availability.</p>
+                <button class="btn" type="submit">Continue to WhatsApp <span class="arw" aria-hidden="true">↗</span></button>
+              </div>
+
+              <div class="form-result" id="formResult" role="status" aria-live="polite">
+                <h4>WhatsApp is ready.</h4>
+                <p id="resultText">Your message is written. Open WhatsApp and press Send to deliver it — nothing has been sent yet.</p>
+                <a id="resultLink" href="https://wa.me/919911777496" target="_blank" rel="noopener">Open WhatsApp again ↗</a>
+              </div>
+
+              <p class="form-note">This form does not submit to a server. It writes your answers into a WhatsApp message on your own device. Read our <a href="privacy.html" style="color:var(--tan);text-decoration:underline;text-underline-offset:3px">Privacy Policy</a>.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 VISIT US ============ -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <p class="eyebrow reveal">Visit Us</p>
+      <div class="visit-head">
+        <h2 class="display reveal" style="--d:60ms">Come find<br>your corner.</h2>
+        <p class="lede reveal" style="--d:140ms">Your next coffee break, catch-up or food stop might be closer than you think. Come visit THE Brown in Sector 17, Dwarka.</p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-info">
+          <div class="visit-block reveal">
+            <h3>Address</h3>
+            <p>Plot No. 2, Pocket C8, Sector 17, Dwarka, New Delhi, Delhi – 110075, India.</p>
+          </div>
+          <div class="visit-block reveal" style="--d:70ms">
+            <h3>Opening hours</h3>
+            <p>Every day<br>8:00 AM – 11:00 PM</p>
+          </div>
+          <div class="visit-block reveal" style="--d:140ms">
+            <h3>Contact</h3>
+            <p><a href="tel:+919911777496">+91 99117 77496</a></p>
+          </div>
+
+          <div class="visit-cta reveal" style="--d:180ms">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=THE%20Brown%2C%20Plot%20No.%202%2C%20Pocket%20C8%2C%20Sector%2017%2C%20Dwarka%2C%20New%20Delhi%2C%20110075" target="_blank" rel="noopener">Get Directions <span class="arw" aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="https://wa.me/919911777496" target="_blank" rel="noopener">Contact on WhatsApp</a>
+            <a class="btn ghost" href="https://www.instagram.com/the.brown.india" target="_blank" rel="noopener">Follow on Instagram</a>
+          </div>
+        </div>
+
+        <div class="visit-media">
+          <div class="map reveal">
+            <span class="map-tag"><i></i>Sector 17, Dwarka</span>
+            <iframe
+              title="Map showing Sector 17, Dwarka, New Delhi"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=77.0400%2C28.5760%2C77.0640%2C28.5980&amp;layer=mapnik&amp;marker=28.5873%2C77.0520"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <figure class="visit-photo reveal">
+            <div class="ph" data-photo="01">
+              <img src="assets/photo-01.jpg" alt="The cream facade of THE Brown in Sector 17, Dwarka" loading="lazy">
+              <figcaption class="ph-fallback">
+                <span class="ph-no">PHOTO 01</span>
+                <span class="ph-name">Actual exterior</span>
+                <span class="ph-sub">assets/photo-01.jpg</span>
+              </figcaption>
+            </div>
+            <figcaption><span>THE Brown · Sector 17</span><span>Dwarka, New Delhi</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 08 FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="fmark" href="#home" aria-label="THE Brown — back to top">
+          <img src="assets/photo-02.jpg" alt="THE Brown logo" id="footerLogo">
+          <span class="fallback" id="footerFallback">THE Brown</span>
+        </a>
+        <p>Good coffee. Good food. Good moments.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#experience">The Experience</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#space">The Space</a></li>
+          <li><a href="#book">Query Book</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/the.brown.india" target="_blank" rel="noopener">@the.brown.india</a></li>
+          <li><a href="https://wa.me/919911777496" target="_blank" rel="noopener">+91 99117 77496</a></li>
+          <li><span>Every day 8 AM – 11 PM</span></li>
+          <li><span>Sector 17, Dwarka</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-line" aria-hidden="true">
+      <div class="marquee">
+        <span>THE Brown</span><span>Coffee &amp; Eatery</span><span>Sector 17 · Dwarka</span>
+        <span>THE Brown</span><span>Coffee &amp; Eatery</span><span>Sector 17 · Dwarka</span>
+      </div>
+    </div>
+
+    <p class="footer-close">Made for the moments <em>that matter.</em></p>
+
+    <div class="footer-base">
+      <span>© <span id="year">2026</span> THE Brown · Coffee &amp; Eatery</span>
+      <div class="legal-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js" type="module"></script>
+</body>
+</html>
