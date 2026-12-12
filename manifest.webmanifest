@@ -2,9 +2,9 @@
   "name": "THE Brown — Coffee & Eatery",
   "short_name": "THE Brown",
   "description": "Good coffee, good food, and a space that makes you want to stay a little longer. Sector 17, Dwarka, New Delhi.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -43,19 +43,19 @@
     {
       "name": "The Menu",
       "short_name": "Menu",
-      "url": "/#menu",
+      "url": "./#menu",
       "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Query Book",
       "short_name": "Query",
-      "url": "/#book",
+      "url": "./#book",
       "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Visit Us",
       "short_name": "Visit",
-      "url": "/#visit",
+      "url": "./#visit",
       "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
